@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Two cuts in track 3 | Cell Link Review</title>
+<meta name="description" content="A printable example for lab discussion. See how two link edits changed a movement measurement in a public 2-D microscopy movie.">
+<link rel="canonical" href="https://cnaugzzz.github.io/celllinkreview/example.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=lab1">
+<link rel="stylesheet" href="assets/css/example.css">
+</head>
+<body class="light">
+<nav class="example-tools" aria-label="Example actions">
+  <a href="./#vision">← Cell Link Review</a>
+  <button class="btn btn-accent" type="button" id="print-example" hidden>Print or save PDF</button>
+</nav>
+<main class="sheet">
+  <header><strong>Cell Link Review</strong><span>Worked example · BacLCT 07</span></header>
+  <h1>Why one edit wasn’t enough.</h1>
+  <p class="intro">A cell appeared to jump <b>2.53 µm</b> in four minutes. Inspecting both sides of frame 65 revealed two apparent changes of identity in a single track.</p>
+  <figure class="strip" data-phase="flagged">
+    <div class="strip-scroller" tabindex="0" role="group" aria-label="Track 3 across five frames">
+        <div class="strip-stage">
+          <img src="assets/img/strip-63-67.webp" width="1620" height="324" alt="Five consecutive bright-field frames (63 to 67) of the same corner of a field of Bacillus subtilis cells. The ringed track sits on a cell at the top in frames 63 and 64, on a different detection in frame 65, and on a third cell at the left edge in frames 66 and 67." decoding="async" fetchpriority="high">
+          <svg class="strip-overlay" viewBox="0 0 1620 324" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="tile0"><rect x="0" y="0" width="324" height="324"/></clipPath>
+              <clipPath id="tile1"><rect x="324" y="0" width="324" height="324"/></clipPath>
+              <clipPath id="tile2"><rect x="648" y="0" width="324" height="324"/></clipPath>
+              <clipPath id="tile3"><rect x="972" y="0" width="324" height="324"/></clipPath>
+              <clipPath id="tile4"><rect x="1296" y="0" width="324" height="324"/></clipPath>
+            </defs>
+            <g class="tile-lines"><path d="M324 0v324M648 0v324M972 0v324M1296 0v324"/></g>
+            <g class="tile-labels">
+              <text x="16" y="32">frame 63</text><text x="340" y="32">frame 64</text><text x="664" y="32">frame 65</text><text x="988" y="32">frame 66</text><text x="1312" y="32">frame 67</text>
+            </g>
+            <g class="links">
+              <path class="lk lk-ok seg-a" d="M203 78H450"/>
+              <path class="lk lk-bad" d="M522 91 701 152"/>
+              <path class="lk lk-bad" d="M770 178 963 248"/>
+              <path class="lk lk-ok seg-c" d="M1034 260 1284 256"/>
+            </g>
+            <g class="rings">
+              <circle class="ring seg-a" clip-path="url(#tile0)" cx="165" cy="78" r="37"/>
+              <circle class="ring seg-a" clip-path="url(#tile1)" cx="488" cy="78" r="37"/>
+              <circle class="ring seg-b" clip-path="url(#tile2)" cx="735" cy="165" r="35"/>
+              <circle class="ring seg-c" clip-path="url(#tile3)" cx="998" cy="261" r="35"/>
+              <circle class="ring seg-c" clip-path="url(#tile4)" cx="1320" cy="255" r="35"/>
+            </g>
+            <g class="edge-arrows">
+              <path class="ea-under" d="M1054 317 1029 292M1029 292h12M1029 292v12"/><path class="ea seg-c" d="M1054 317 1029 292M1029 292h12M1029 292v12"/>
+              <path class="ea-under" d="M1372 306 1347 281M1347 281h12M1347 281v12"/><path class="ea seg-c" d="M1372 306 1347 281M1347 281h12M1347 281v12"/>
+            </g>
+          </svg>
+        </div>
+    </div>
+    <figcaption>Track 3 · <i>Bacillus subtilis</i> in bright field. The dashed lines mark the two links reviewed.</figcaption>
+  </figure>
+  <section>
+    <h2>What changed after each cut?</h2>
+    <table>
+      <thead><tr><th scope="col">Review state</th><th scope="col">Links in movie</th><th scope="col">Tracks</th><th scope="col">Largest step*</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">As tracked</th><td>5,220</td><td>74</td><td>2.53 µm</td></tr>
+        <tr><th scope="row">Cut 65 → 66</th><td>5,219</td><td>75</td><td>2.53 µm</td></tr>
+        <tr><th scope="row">Also cut 64 → 65</th><td>5,218</td><td>76</td><td>0.28 µm</td></tr>
+      </tbody>
+    </table>
+    <p class="note">*Maximum distance between consecutive mask centres within track 3 or its remaining segments. Frame 65 is isolated after both cuts, so it has no step. Each pixel represents 0.065 µm.</p>
+  </section>
+  <div class="reading">
+    <section><h2>What to look for</h2><p>The first link in the queue was 65 → 66. Cutting it left the jump into frame 65 intact. That earlier link ranked seventh of 5,202 review items.</p></section>
+    <section><h2>What was checked</h2><p>TrackMate’s reader reopened the corrected session with all 5,258 detections. Reviewers can trace both cuts in the edit log and keep the original files.</p></section>
+  </div>
+  <p class="note">One worked example from the recorded 0.1.0-rc2 walkthrough. The interpretation uses visual inspection and centroid measurements. There was no comparison with ground-truth identities or review times.</p>
+  <footer>
+    <div><a href="./#demo">Try the interactive demo</a><a href="./#lab">Plan a lab evaluation</a></div>
+    <p>Colin Naugle · <a href="mailto:cnaugle04@gmail.com">cnaugle04@gmail.com</a> · <a href="https://cnaugzzz.github.io/celllinkreview/">cnaugzzz.github.io/celllinkreview/</a></p>
+    <p>Adapted from M. Kunzmann, M. C. Elizondo-Cantú, I. B. Bischofs &amp; K. Rohr (2026), BacLCT sequence 07, <a href="https://doi.org/10.5281/zenodo.21805068">doi.org/10.5281/zenodo.21805068</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Frames cropped, contrast adjusted and annotated. <a href="./#references">Methods and full credits</a>.</p>
+  </footer>
+</main>
+<script src="assets/js/site.js?v=lab1" defer></script>
+</body>
+</html>

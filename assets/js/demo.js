@@ -299,7 +299,7 @@
   function stepOpen() {
     var f = D ? D.flag : { rank: 1, of: 5202, score: 0.089, link: [65, 66] };
     body.appendChild(h("h3", { text: "Open the first review item." }));
-    body.appendChild(h("p", { html: "Press play and follow the amber ring: that is <b>track 3</b>. Then open the item at the top of the review order and judge it yourself." }));
+    body.appendChild(h("p", { html: "Press play and follow the amber ring around <b>track 3</b>. Open the first flag to see the frames side by side." }));
     body.appendChild(h("div", { "class": "qcard" }, [
       h("div", { "class": "qcard-top" }, [h("span", { text: "Review order · rank " + f.rank }), h("span", { "class": "of", text: "of " + fmt(f.of) })]),
       h("dl", null, [
@@ -362,7 +362,7 @@
       h("li", { html: "<span><b>The jumps left the measurements.</b> Largest single-frame step: " + st.as_tracked["3"].max_step_um.toFixed(2) + " µm before, at most " + Math.max(st.corrected["75"].max_step_um, st.corrected["77"].max_step_um).toFixed(2) + " µm after. Net displacement: " + st.as_tracked["3"].net_um.toFixed(2) + " µm before; " + st.corrected["75"].net_um.toFixed(2) + " µm and " + st.corrected["77"].net_um.toFixed(2) + " µm after.</span>" }),
       h("li", { html: "<span><b>Nothing else moved.</b> " + fmt(m.detections) + " detections before and after; " + fmt(m.links) + " links before, " + fmt(m.links_corrected) + " after.</span>" })
     ]));
-    body.appendChild(h("button", { type: "button", "class": "pbtn", text: "Export to TrackMate", on: { click: function () { setView(2, false); setStep(4); render(); focusHeading(); } } }));
+    body.appendChild(h("button", { type: "button", "class": "pbtn", text: "Preview TrackMate export", on: { click: function () { setView(2, false); setStep(4); render(); focusHeading(); } } }));
     body.appendChild(h("p", { "class": "note", text: "Only these two links were reviewed. Whether tracks 75 and 77 each follow one cell throughout was not checked." }));
   }
   function stepExport() {
@@ -381,8 +381,8 @@
     ]));
     body.appendChild(h("p", { html: "In the installed product, <b>Finish</b> applies the edit log, validates the corrected result and writes a TrackMate session. TrackMate's own reader in Fiji then reopens it and checks that the file contains the detections and links in the corrected tracking result; it does not validate biological identity. In the recorded walkthrough, this correction passed that readback." }));
     body.appendChild(h("p", { "class": "note", text: "This web demo writes no file and sends nothing. The numbers above are those of the recorded walkthrough." }));
-    body.appendChild(h("a", { "class": "pbtn", href: "#access", text: "Request evaluation access" }));
-    var a = body.lastChild; a.style.display = "grid"; a.style.placeItems = "center"; a.style.textDecoration = "none";
+    body.appendChild(h("a", { "class": "pbtn", href: "#access", text: "Plan a lab evaluation" }));
+    body.appendChild(h("a", { "class": "example-link", href: "example.html", text: "Open the printable example" }));
   }
 
   /* ---- wiring ---- */

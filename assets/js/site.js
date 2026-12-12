@@ -14,6 +14,13 @@
     return e;
   }
 
+  var printExample = $("#print-example");
+  if (printExample) {
+    printExample.hidden = false;
+    printExample.addEventListener("click", function () { window.print(); });
+    return;
+  }
+
   /* ---------- header ---------- */
   var header = $("#site-header"), nav = $("#site-nav"), navToggle = $("#nav-toggle");
   function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 8); }
@@ -33,7 +40,7 @@
   if ("IntersectionObserver" in window && nav) {
     var links = {};
     $all("a", nav).forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var owner = { top: null, lab: "product", access: null };          // sections without their own nav entry
+    var owner = { top: null, access: null };          // sections without their own nav entry
     var navObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -46,7 +53,7 @@
   }
 
   /* ---------- reveal on scroll ---------- */
-  var revealEls = $all(".section-head, .explainer, .scale-row, .demo-app, .howgrid, .walk, .flow, .privacy, .verif, .two-col > .col, .access-grid > *");
+  var revealEls = $all(".section-head, .explainer, .demo-app, .howgrid, .walk, .verif, .two-col > .col, .access-grid > *");
   if ("IntersectionObserver" in window && !reduceMotion) {
     var ro = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } });
@@ -63,9 +70,9 @@
     var order = ["tracked", "flagged", "fixed"];
     var hold = { tracked: 2800, flagged: 4200, fixed: 4600 };
     var captions = {
-      tracked: "As tracked: one track, number 3, runs through all five frames.",
-      flagged: "Flagged for review: each of the two links around frame 65 moves the track about 38 px. Across the field, the median distance from a detection to the nearest one in the next frame was 2.5 px or less.",
-      fixed: "Corrected: both links are removed. Track 3 becomes three tracks (75, 76 and 77), and the corrected result is written back as a TrackMate session."
+      tracked: "Track 3 follows one cell, jumps to another in frame 65, then jumps again.",
+      flagged: "The link from frame 65 to 66 ranked first for review. The previous link ranked seventh.",
+      fixed: "Removing the two links splits track 3 into three segments. Frame 65 stands alone."
     };
     var timer = null, paused = reduceMotion, userStopped = false;
     function set(phase, announce) {
@@ -85,7 +92,7 @@
     }
     function setPaused(p) {
       paused = p;
-      if (pauseBtn) { pauseBtn.setAttribute("aria-pressed", String(p)); var pl = pauseBtn.querySelector(".pp-label"); if (pl) pl.textContent = p ? "Play" : "Pause"; }
+      if (pauseBtn) { pauseBtn.dataset.paused = String(p); pauseBtn.setAttribute("aria-label", p ? "Play animation" : "Pause animation"); var pl = pauseBtn.querySelector(".pp-label"); if (pl) pl.textContent = p ? "Play" : "Pause"; }
       schedule();
     }
     tabs.forEach(function (t) {
@@ -263,6 +270,34 @@
     }
   })();
 
+  // Keep old section links useful when their technical detail is collapsed.
+  function openSection(hash) {
+    var target = doc.getElementById(hash.slice(1));
+    if (target && target.matches("details.fold")) target.open = true;
+  }
+  openSection(location.hash);
+  window.addEventListener("hashchange", function () { openSection(location.hash); });
+  $all('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function () { openSection(link.hash); });
+  });
+
+  /* ---------- workflow check ---------- */
+  var choices = $(".fit-options");
+  if (choices) {
+    var buttons = $all("button", choices);
+    function choose(active) {
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === active));
+        doc.getElementById(b.getAttribute("aria-controls")).hidden = b !== active;
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { choose(b); });
+    });
+    choose(buttons[0]);
+    choices.hidden = false;
+  }
+
   /* ---------- copy helpers ---------- */
   function copyText(text, done) {
     function fallback() {
@@ -290,6 +325,16 @@
     var TO = "cnaugle04@gmail.com";
     var err = $("#form-error"), result = $("#form-result"), status = $("#form-status"), out = $("#request-text");
     function val(n) { return (form.elements[n].value || "").trim(); }
+    var setup = form.elements.setup;
+    var manuallyChosen = !!setup.value;
+    setup.addEventListener("change", function () { manuallyChosen = true; });
+    $all("[data-setup]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (manuallyChosen) return;
+        setup.value = a.getAttribute("data-setup");
+        result.hidden = true;
+      });
+    });
     function validate() {
       var problems = [], first = null;
       [["name", "your name"], ["institution", "your institution"], ["email", "an email address"]].forEach(function (f) {
@@ -306,16 +351,15 @@
     }
     function compose() {
       var lines = [
-        "Request for evaluation access to Cell Link Review", "",
+        "Hi Colin,", "",
+        "I’d like to check whether Cell Link Review fits our lab’s workflow.", "",
         "Name: " + val("name"),
-        "Role: " + (val("role") || "-"),
         "Institution: " + val("institution"),
-        "Email: " + val("email"),
-        "Imaging modality and organism: " + (val("imaging") || "-"),
-        "Tracking tools in use: " + (val("tools") || "-"), "",
-        "What I hope to evaluate:", val("goal") || "-", "",
-        "I agree that these details are sent by email to Colin Naugle and used only to respond to this request."
+        "Email: " + val("email")
       ];
+      if (val("setup")) lines.push("Starting point: " + setup.options[setup.selectedIndex].text);
+      if (val("goal")) lines.push("", val("goal"));
+      lines.push("", "I agree that Colin Naugle may use these details to handle my request and any evaluation that follows.");
       return { subject: "Cell Link Review evaluation access: " + val("institution"), body: lines.join("\n") };
     }
     function showResult(msg, m) {
@@ -326,7 +370,7 @@
       e.preventDefault();
       if (!validate()) return;
       var m = compose();
-      showResult("Your mail program should now open with this draft. Nothing has been sent yet: send it from there.", m);
+      showResult("Review the draft in your email app before you send it.", m);
       window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
     });
     $("#copy-request").addEventListener("click", function () {
@@ -337,6 +381,7 @@
         if (!ok) { out.focus(); out.select(); }
       });
     });
-    form.addEventListener("input", function (e) { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") e.target.setAttribute("aria-invalid", "false"); });
+    form.hidden = false;
+    form.addEventListener("input", function (e) { result.hidden = true; if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") e.target.setAttribute("aria-invalid", "false"); });
   })();
 })();

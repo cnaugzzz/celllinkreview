@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Cell Link Review: proofread cell-tracking links before you analyse them</title>
-<meta name="description" content="Cell Link Review: Review lower-scoring tracking links first, record your corrections, and reopen the corrected tracks in Fiji/TrackMate. It runs on your own computer. Research prototype; evaluation access on request.">
+<title>Cell Link Review | Check cell tracks before analysis</title>
+<meta name="description" content="Inspect uncertain links in 2-D cell tracks and reopen your corrections in Fiji/TrackMate. Try a real movie in your browser or plan a supported evaluation with Colin Naugle.">
 <link rel="canonical" href="https://cnaugzzz.github.io/celllinkreview/">
 <meta name="theme-color" content="#0b0f0e">
 <meta name="color-scheme" content="dark light">
@@ -14,21 +14,21 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cell Link Review">
-<meta property="og:title" content="Cell Link Review: proofread cell-tracking links before you analyse them">
-<meta property="og:description" content="Review lower-scoring tracking links first, record your corrections, and reopen the corrected tracks in Fiji/TrackMate. Runs on your own computer. Research prototype; evaluation access on request.">
+<meta property="og:title" content="Cell Link Review | Check cell tracks before analysis">
+<meta property="og:description" content="Inspect uncertain links in 2-D cell tracks and reopen your corrections in Fiji/TrackMate. Try a real movie in your browser or plan a supported evaluation with Colin Naugle.">
 <meta property="og:url" content="https://cnaugzzz.github.io/celllinkreview/">
 <meta property="og:image" content="https://cnaugzzz.github.io/celllinkreview/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five consecutive bright-field frames of Bacillus subtilis; one track is ringed and jumps to a different cell.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cell Link Review: proofread cell-tracking links before you analyse them">
-<meta name="twitter:description" content="Review lower-scoring tracking links first, record your corrections, and reopen the corrected tracks in Fiji/TrackMate. Runs on your own computer.">
+<meta name="twitter:title" content="Cell Link Review | Check cell tracks before analysis">
+<meta name="twitter:description" content="Inspect uncertain links in 2-D cell tracks and reopen your corrections in Fiji/TrackMate. Try a real movie in your browser or plan a supported evaluation with Colin Naugle.">
 <meta name="twitter:image" content="https://cnaugzzz.github.io/celllinkreview/assets/img/og-image.png">
 <meta name="twitter:image:alt" content="Five consecutive bright-field frames of Bacillus subtilis; one track is ringed and jumps to a different cell.">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=lab1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,15 +41,14 @@
     </a>
     <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="site-nav" id="site-nav" aria-label="Sections">
-      <a href="#problem">Why it matters</a>
-      <a href="#demo">Demo</a>
-      <a href="#product">Product</a>
-      <a href="#verification">Verification</a>
-      <a href="#limits">Limits</a>
-      <a href="#references">References</a>
-      <a class="nav-access" href="#access">Request evaluation access</a>
+      <a href="#lab">For your lab</a>
+      <a href="#demo">Try the demo</a>
+      <a href="#product">Workflow</a>
+      <a href="#vision">In development</a>
+      <a href="#verification">Evidence</a>
+      <a class="nav-access" href="#access">Request an evaluation</a>
     </nav>
-    <a class="btn btn-ghost header-cta" href="#access">Request evaluation access</a>
+    <a class="btn btn-ghost header-cta" href="#access">Request an evaluation</a>
   </div>
 </header>
 
@@ -59,15 +58,15 @@
 <section class="hero dark" id="top">
   <div class="wrap hero-top">
     <div class="hero-head">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span>Research prototype 0.1.0-rc3</span> <span class="sep" aria-hidden="true">/</span> <span>Windows 11</span> <span class="sep" aria-hidden="true">/</span> <span>runs locally</span></p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2-D cell tracking <span class="sep" aria-hidden="true">/</span> Research prototype</p>
       <h1><span>One wrong link</span> <span>can <em>rewrite</em></span> <span>a lineage.</span></h1>
     </div>
     <div class="hero-side">
-      <p class="lede">Automatic cell tracking makes thousands of links between frames. A switch can assign measurements or divisions to the wrong cell, and proofreading a whole movie by hand is slow.</p>
-      <p class="lede lede-strong">Review lower-scoring tracking links first, record your corrections, and reopen the corrected tracks in Fiji/TrackMate.</p>
+      <p class="lede lede-strong">Faced with thousands of links? Cell Link Review shows you the lowest-scoring ones first. Check each flag against the movie, then reopen your corrections in Fiji/TrackMate.</p>
+      <p class="lede">I’ll help you test it on a movie your lab knows well. Your images stay on your computer.</p>
       <div class="cta-row">
-        <a class="btn btn-accent btn-lg" href="#demo">Try the interactive demo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="#access">Request evaluation access</a>
+        <a class="btn btn-accent btn-lg" href="#demo">Try the demo <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#lab">Check your workflow</a>
       </div>
     </div>
   </div>
@@ -80,7 +79,7 @@
           <button type="button" class="phase-tab" data-phase="flagged" aria-pressed="false"><span class="num">2</span><span>Flagged<span class="wide"> for review</span></span></button>
           <button type="button" class="phase-tab" data-phase="fixed" aria-pressed="false"><span class="num">3</span>Corrected</button>
         </div>
-        <button type="button" class="strip-pause" id="strip-pause" aria-pressed="false"><span class="pp" aria-hidden="true"></span><span class="pp-label">Pause</span></button>
+        <button type="button" class="strip-pause" id="strip-pause" aria-label="Pause animation"><span class="pp" aria-hidden="true"></span><span class="pp-label">Pause</span></button>
       </div>
       <div class="strip-scroller" id="strip-scroller" tabindex="0" role="group" aria-label="Frames 63 to 67, scrollable">
         <div class="strip-stage">
@@ -127,54 +126,62 @@
       </div>
       <figcaption>
         <span class="swipe-hint">Swipe the strip sideways to see all five frames.</span>
-        <span class="cap-state" id="strip-caption" aria-live="polite">As tracked: one track, number 3, runs through all five frames.</span>
-        <span class="cap-credit">Real footage: BacLCT sequence 07, <i>Bacillus subtilis</i>, bright field. Adapted from Kunzmann et al. (2026), <a href="#references">CC BY 4.0</a>. The switch was identified by eye and by centroid measurement, not against ground truth.</span>
+        <span class="caption-copy">
+          <span class="cap-state" id="strip-caption" aria-live="polite">Track 3 follows one cell, jumps to another in frame 65, then jumps again.</span>
+          <span class="cap-credit">BacLCT 07 · <i>Bacillus subtilis</i> · Bright field · Adapted from <a href="#references">Kunzmann et al. (2026), CC BY 4.0</a></span>
+        </span>
+        <span class="step-result">
+          <span class="measure-label">Largest step between frames</span>
+          <span class="measure-pair"><span>2.53 µm</span> <span class="measure-arrow" aria-label="to">→</span> <strong>0.28 µm</strong></span>
+          <span class="measure-note">Track 3 before review and its remaining segments after two cuts. <a href="example.html">See the one-page example</a></span>
+        </span>
       </figcaption>
     </div>
   </figure>
 </section>
 
-<!-- ================= PROBLEM ================= -->
-<section class="section light" id="problem">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Why it matters</p>
-      <h2>A tracker makes thousands of links. Your analysis trusts every one.</h2>
-      <p class="section-lede">To measure how single cells grow, move and divide, software links each cell in one frame to the same cell in the next. Trackers do this well on average, but one wrong link joins or splits cell histories. A switch can assign measurements or divisions to the wrong cell, and the mistake can pass unnoticed into the analysis.</p>
-    </div>
 
-    <div class="explainer" id="explainer">
-      <div class="ex-tabs" role="tablist" aria-label="Kinds of tracking error">
-        <button role="tab" id="ex-tab-switch" aria-controls="ex-panel" aria-selected="true" data-scene="switch">Identity switch</button>
-        <button role="tab" id="ex-tab-false" aria-controls="ex-panel" aria-selected="false" data-scene="false" tabindex="-1">False link</button>
-        <button role="tab" id="ex-tab-missed" aria-controls="ex-panel" aria-selected="false" data-scene="missed" tabindex="-1">Missed link</button>
-        <button role="tab" id="ex-tab-division" aria-controls="ex-panel" aria-selected="false" data-scene="division" tabindex="-1">Wrong division</button>
-      </div>
-      <div class="ex-body" id="ex-panel" role="tabpanel" aria-labelledby="ex-tab-switch" tabindex="0">
-        <div class="ex-diagram">
-          <div class="ex-toolbar">
-            <div class="seg" role="group" aria-label="Which links to show">
-              <button type="button" id="ex-view-tracker" aria-pressed="true">As recorded</button>
-              <button type="button" id="ex-view-truth" aria-pressed="false">What happened</button>
-            </div>
-            <button type="button" class="link-btn" id="ex-replay">Replay</button>
-          </div>
-          <svg id="ex-svg" viewBox="0 0 460 292" role="img" aria-labelledby="ex-svg-title"><title id="ex-svg-title">Schematic of cells in five consecutive frames with the links between them</title></svg>
-          <p class="ex-legend"><span><span class="lg lg-cell"></span>colour = the real cell</span> <span><span class="lg lg-num">1</span>number = the recorded track</span> <span><span class="lg lg-bad"></span>wrong link</span> <span><span class="lg lg-miss"></span>missing link</span> <span class="schematic-note">Schematic, not data</span></p>
-        </div>
-        <div class="ex-side">
-          <p id="ex-what" class="ex-what"></p>
-          <div class="ex-tracks" id="ex-tracks" aria-label="Tracks as the analysis receives them"></div>
-          <ul class="ex-cons" id="ex-cons"></ul>
-        </div>
-      </div>
+<section class="section light" id="lab">
+  <div class="wrap lab-grid">
+    <div class="support" id="improvement">
+      <p class="kicker">For your lab · Direct support from Colin Naugle</p>
+      <h2>Bring one tracking problem.</h2>
+      <p class="section-lede">Maybe two cells swap identities as they cross. Or a long track ends just before a division. Let’s see where that case appears in the review queue.</p>
     </div>
-
-    <div class="scale-row">
-      <div class="scale-fact"><span class="big">190</span><span class="lab">frames in the bright-field movie used in the demo below</span></div>
-      <div class="scale-fact"><span class="big">5,258</span><span class="lab">detections across the movie</span></div>
-      <div class="scale-fact"><span class="big">5,220</span><span class="lab">links in the automatic result, any of which could be the wrong one</span></div>
-      <p class="scale-note">Checking every link by hand does not scale. Cell Link Review orders the links for review, lowest tracker association score first, so the first minutes of proofreading go where the tracker itself was least sure. The order says where to look first; it is not a probability that a link is wrong. In this movie, 5,202 ranked link/division items represent 5,220 individual links: 18 division items group two links each.</p>
+    <ol class="service-list">
+        <li><h3>Plan a small test together</h3><p>Describe your files and the error that takes the most time to check. I’ll check compatibility and suggest a first test. A short email is enough.</p></li>
+        <li><h3>Compare it with your usual review</h3><p>For an approved evaluation, I’ll help you get set up. Try the sample, then use a familiar movie locally. See how soon you reach a known mistake and compare the time you spend reviewing.</p></li>
+        <li><h3>Shape the next version</h3><p>Tell me which flags helped and what you still had to hunt for. I’ll use that feedback to prioritise changes and explain what to try again when a relevant update is ready.</p></li>
+    </ol>
+    <div class="fit dark">
+      <p class="kicker">Workflow check</p>
+      <h3 id="fit-title">What files do you have?</h3>
+      <div class="fit-options" role="group" aria-labelledby="fit-title" hidden>
+        <button type="button" aria-pressed="true" aria-controls="fit-tiff">TIFF + masks</button>
+        <button type="button" aria-pressed="false" aria-controls="fit-project">TrackMate</button>
+        <button type="button" aria-pressed="false" aria-controls="fit-other">Other</button>
+      </div>
+      <div class="fit-answers" aria-live="polite">
+        <div id="fit-tiff" class="fit-answer">
+          <h4>2-D movie with label masks</h4>
+          <p>Start with a single-channel TIFF stack and a matching stack of labelled masks, one per frame. Cell Link Review runs Trackastra locally and builds a review queue.</p>
+          <p><b>You keep</b> a corrected TrackMate session and a log of your decisions. Your source files stay untouched.</p>
+          <a href="#access" class="btn btn-accent" data-setup="tiff">Plan a TIFF evaluation <span aria-hidden="true">↓</span></a>
+        </div>
+        <div id="fit-project" class="fit-answer">
+          <h4>Existing TrackMate project <span>Experimental</span></h4>
+          <p>Using TrackMate 8.1.6? This route needs a 2-D project with outlines on every spot. You can edit links only.</p>
+          <p><b>You keep</b> the original project and a corrected copy. I’ll help you check whether your project fits before you install.</p>
+          <a href="#access" class="btn btn-accent" data-setup="project">Discuss my project <span aria-hidden="true">↓</span></a>
+        </div>
+        <div id="fit-other" class="fit-answer">
+          <h4>Movie only or another setup</h4>
+          <p>The current version needs existing masks or a compatible TrackMate project. It can’t segment a raw movie, process 3-D volumes or review several channels at once.</p>
+          <p><b>Tell me</b> what you use. I’ll flag any gaps before you spend time preparing files.</p>
+          <a href="#access" class="btn btn-accent" data-setup="other">Ask about compatibility <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <p class="fit-foot">Tested on Windows 11 x64 with Chrome and Fiji. <a href="#limits">Setup and limits</a></p>
     </div>
   </div>
 </section>
@@ -183,9 +190,9 @@
 <section class="section dark demo" id="demo">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Interactive demonstration</p>
-      <h2>Review a real flagged link.</h2>
-      <p class="section-lede">This is real, openly licensed footage: BacLCT sequence 07, <i>Bacillus subtilis</i> in bright field, tracked automatically. Play it, open the first item in the review order, decide, fix it, and see what your correction changes downstream.</p>
+      <p class="kicker">Interactive demo · No upload or sign-up</p>
+      <h2>Would you keep this link?</h2>
+      <p class="section-lede">Follow track 3 around frame 65. Open the first flagged link, inspect its neighbour and see how two decisions change the measurements.</p>
     </div>
 
     <div class="demo-app" id="demo-app" data-state="0">
@@ -253,8 +260,8 @@
     </div>
 
     <div class="demo-notes">
-      <p><strong>How far this evidence goes.</strong> The switch was identified by visual inspection of the raw frames and the mask outlines, and by the centroid measurements shown. It was not checked against a ground-truth annotation of this sequence. The demo shows the review workflow on one real error; it does not measure how accurate the tracker is or how many errors the review order finds.</p>
-      <p><strong>What runs here.</strong> A purpose-built illustration for this website: the frames, outlines, track numbers and measurements were computed beforehand and are replayed in your browser. Nothing is tracked or ranked in the browser, nothing is uploaded, and no file is written. Tracking: Trackastra general 2-D model, unchanged. Footage and segmentation: Kunzmann et al. (2026), CC BY 4.0; frames were contrast-stretched to 8 bit and compressed, and overlays added. <a href="#references">Full attribution</a>.</p>
+      <p><strong>One movie, two links.</strong> The apparent switch was identified by eye and by measuring the centres of the masks. It hasn’t been checked against a ground-truth annotation.</p>
+      <p><strong>In your browser.</strong> This replay uses precomputed tracks from the unchanged Trackastra general 2-D model. No file is written or uploaded. <a href="#references">Footage and methods</a></p>
       <details class="realcard">
         <summary>See the product's own review card for this link</summary>
         <figure>
@@ -263,6 +270,7 @@
         </figure>
       </details>
     </div>
+    <div class="demo-next"><a class="btn btn-ghost" href="#walkthrough">Watch the software in action</a><a href="#lab">Try this with your lab’s workflow ↑</a></div>
   </div>
 </section>
 
@@ -270,33 +278,15 @@
 <section class="section light" id="product">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">The product</p>
-      <h2>From an automatic result to a corrected one you can account for.</h2>
+      <p class="kicker">Inside the Windows application · 0.1.0-rc3</p>
+      <h2>From a flagged link back to Fiji.</h2>
     </div>
-
     <ol class="howgrid">
-      <li>
-        <span class="hn">01</span>
-        <h3>Bring a tracking result</h3>
-        <p>Start from a 2-D time-lapse movie and a segmentation mask for every frame, each as one TIFF stack. The built-in tracking runs a published tracker, Trackastra's general 2-D model, unchanged, on your computer's CPU. Importing an existing TrackMate project is available as an experimental route.</p>
-      </li>
-      <li>
-        <span class="hn">02</span>
-        <h3>Review in order</h3>
-        <p>Links are ordered for review, lowest tracker association score first, together with the places where tracks start or end. You see where to look first instead of scrolling through the whole movie. The order is a guide to where to look, not a probability that a link is wrong.</p>
-      </li>
-      <li>
-        <span class="hn">03</span>
-        <h3>Decide and fix</h3>
-        <p>Each item is one review card: the frames around the link, the cell outlines, the competing candidate links and their scores. Mark it <em>Correct</em>, <em>Wrong</em> or <em>Unsure</em> and record a fix such as unlink or relink. The page works fully from the keyboard and uses a colour-blind-safe palette.</p>
-      </li>
-      <li>
-        <span class="hn">04</span>
-        <h3>Finish and verify</h3>
-        <p>Every decision goes into an edit log tied to the exact movie, segmentation and tracking result it was made on. <em>Finish</em> applies the log, validates the corrected result and writes a TrackMate session. TrackMate's own reader in Fiji then reopens the session and checks that the file contains the detections and links in the corrected tracking result; it does not validate biological identity.</p>
-      </li>
+      <li><span class="hn">01</span><h3>Start locally</h3><p>Open your movie and masks. The built-in tracker runs on your CPU. You can also try importing a compatible TrackMate project.</p></li>
+      <li><span class="hn">02</span><h3>Check the frames</h3><p>See nearby frames, outlines and alternative links together. Lower association scores come first. The queue also highlights track starts and ends.</p></li>
+      <li><span class="hn">03</span><h3>Record your call</h3><p>Mark a link <em>Correct</em>, <em>Wrong</em> or <em>Unsure</em>. Unlink or relink where needed. Each decision goes into a log tied to that specific tracking result.</p></li>
+      <li><span class="hn">04</span><h3>Check the export</h3><p>Finish applies your edits to a copy. TrackMate’s own reader in Fiji reopens the new session to check the detections and links.</p></li>
     </ol>
-
     <div class="walk" id="walkthrough">
       <div class="walk-video">
         <video controls preload="none" poster="assets/img/walkthrough-poster.webp" width="1280" height="800" playsinline aria-describedby="walk-cap">
@@ -306,84 +296,91 @@
       </div>
       <div class="walk-text">
         <p class="kicker">Recorded walkthrough · 1 min 55 s</p>
-        <h3>The same correction, in the product.</h3>
-        <p id="walk-cap">The recording shows version 0.1.0-rc2 on a demonstration computer, using the same movie: preparing the review, the first item in the review order, marking two links of track 3 wrong and unlinking them, <em>Finish</em>, and the readback in Fiji. Scripted input drove the released interface; the data, review order and results were unchanged. Waits were shortened and captions added. The video has captions burned in and no sound.</p>
+        <h3>See the two edits in the application.</h3>
+        <p id="walk-cap">Watch the same BacLCT movie go from preparation to a corrected session. Scripted input drove the 0.1.0-rc2 interface for this recording.</p>
         <ul class="plain">
-          <li>The first review item was the link at frame 65: association score 0.089, rank 1 of 5,202 ranked link/division items (5,220 individual links; 18 division items group two links each).</li>
-          <li><em>Finish</em> removed exactly the two links.</li>
-          <li>The resulting session (5,258 detections, 5,218 links) was reopened by TrackMate's reader with every file check true. The readback checks the file's contents, not biological identity.</li>
+          <li>Two links removed, all 5,258 detections retained.</li>
+          <li>TrackMate’s reader reopened the result with 5,218 links.</li>
         </ul>
+        <a class="walk-link" href="#verification">Read the verification record ↓</a>
       </div>
     </div>
+
+    <details class="fold" id="problem">
+      <summary>Explore four ways a tracking error can change a lineage</summary>
+      <p class="fold-desc">Switch between the recorded links and the actual cell paths in these simplified examples.</p>
+    <div class="explainer" id="explainer">
+      <div class="ex-tabs" role="tablist" aria-label="Kinds of tracking error">
+        <button role="tab" id="ex-tab-switch" aria-controls="ex-panel" aria-selected="true" data-scene="switch">Identity switch</button>
+        <button role="tab" id="ex-tab-false" aria-controls="ex-panel" aria-selected="false" data-scene="false" tabindex="-1">False link</button>
+        <button role="tab" id="ex-tab-missed" aria-controls="ex-panel" aria-selected="false" data-scene="missed" tabindex="-1">Missed link</button>
+        <button role="tab" id="ex-tab-division" aria-controls="ex-panel" aria-selected="false" data-scene="division" tabindex="-1">Wrong division</button>
+      </div>
+      <div class="ex-body" id="ex-panel" role="tabpanel" aria-labelledby="ex-tab-switch" tabindex="0">
+        <div class="ex-diagram">
+          <div class="ex-toolbar">
+            <div class="seg" role="group" aria-label="Which links to show">
+              <button type="button" id="ex-view-tracker" aria-pressed="true">As recorded</button>
+              <button type="button" id="ex-view-truth" aria-pressed="false">What happened</button>
+            </div>
+            <button type="button" class="link-btn" id="ex-replay">Replay</button>
+          </div>
+          <svg id="ex-svg" viewBox="0 0 460 292" role="img" aria-labelledby="ex-svg-title"><title id="ex-svg-title">Schematic of cells in five consecutive frames with the links between them</title></svg>
+          <p class="ex-legend"><span><span class="lg lg-cell"></span>colour = the real cell</span> <span><span class="lg lg-num">1</span>number = the recorded track</span> <span><span class="lg lg-bad"></span>wrong link</span> <span><span class="lg lg-miss"></span>missing link</span> <span class="schematic-note">Schematic, not data</span></p>
+        </div>
+        <div class="ex-side">
+          <p id="ex-what" class="ex-what"></p>
+          <div class="ex-tracks" id="ex-tracks" aria-label="Tracks as the analysis receives them"></div>
+          <ul class="ex-cons" id="ex-cons"></ul>
+        </div>
+      </div>
+    </div>
+
+    </details>
   </div>
 </section>
 
-<!-- ================= FITS YOUR LAB + PRIVACY ================= -->
-<section class="section paper2" id="lab">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">In your lab</p>
-      <h2>It sits between tracking and analysis, and hands the result back to Fiji.</h2>
+<section class="section paper2" id="vision">
+  <div class="wrap vision-grid">
+    <div>
+      <p class="kicker">In development · Private build</p>
+      <h2>What would make the next review easier?</h2>
+      <p class="section-lede">I’m testing these features for a future version. They aren’t included in the current evaluation package (0.1.0-rc3).</p>
+      <ul class="features">
+        <li><strong>See both sides of a jump.</strong> Play or enlarge nearby frames and review adjacent links together.</li>
+        <li><strong>Find similar cases.</strong> Look for other flags in the same movie and revisit the ones you marked unsure.</li>
+        <li><strong>Share the outcome.</strong> Print a before-and-after report for your team. Preview an optional feedback summary and choose whether to share it with me.</li>
+      </ul>
+      <a class="walk-link" href="#access">Tell me what would help your lab ↓</a>
     </div>
-
-    <div class="flow" role="img" aria-label="Workflow: your movie and masks, or an existing TrackMate project, go into Cell Link Review on your own computer, where links are ranked, reviewed and corrected. A corrected TrackMate session comes out and opens in Fiji. The original files are only read.">
-      <div class="flow-col">
-        <p class="flow-cap">In</p>
-        <div class="stack"><div class="flow-box"><span class="fb-t">Movie + masks</span><span class="fb-s">2-D time-lapse TIFF stack and a label mask per frame, from your own segmentation</span></div>
-        <div class="flow-box alt"><span class="fb-t">TrackMate project <span class="tagx">experimental</span></span><span class="fb-s">an existing project whose spots have outlines</span></div></div>
+    <figure class="sample">
+      <figcaption><span class="kicker">Worked example</span><span class="mono">BacLCT 07</span></figcaption>
+      <h3>Two cuts, one movie.</h3>
+      <p>Largest step in track 3 or its remaining segments</p>
+      <div class="bar-chart">
+        <div><span>As tracked</span><b>2.53 µm</b></div>
+        <div><span>After one cut</span><b>2.53 µm</b></div>
+        <div><span>After both cuts</span><b>0.28 µm</b></div>
       </div>
-      <div class="flow-arrow" aria-hidden="true"><span>read only</span><svg viewBox="0 0 64 24"><path d="M2 12h58M51 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="flow-col core">
-        <p class="flow-cap">On your own computer</p>
-        <div class="flow-box core-box">
-          <span class="fb-t">Cell Link Review</span>
-          <ol class="core-steps"><li>Order the links for review</li><li>Show each as a review card</li><li>Record decisions and fixes in an edit log</li><li>Apply the log, validate, write the session</li></ol>
-        </div>
-      </div>
-      <div class="flow-arrow" aria-hidden="true"><span>new files</span><svg viewBox="0 0 64 24"><path d="M2 12h58M51 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="flow-col">
-        <p class="flow-cap">Out</p>
-        <div class="stack"><div class="flow-box"><span class="fb-t">Corrected TrackMate session</span><span class="fb-s">reopens in Fiji with TrackMate for the analysis you already do</span></div>
-        <div class="flow-box"><span class="fb-t">Edit log</span><span class="fb-s">every decision and fix, tied to the movie it was made on</span></div></div>
-      </div>
-    </div>
-    <p class="flow-foot">Your original files are never modified. The tool reads your TIFF files and writes copies into a separate work folder; an imported TrackMate project file is only read, and a corrected copy is written as a new file.</p>
-
-    <div class="privacy" id="privacy">
-      <div class="privacy-head">
-        <p class="kicker">Data handling</p>
-        <h2>Your data stays on your computer.</h2>
-      </div>
-      <div class="privacy-grid">
-        <div>
-          <h3>No upload, by design</h3>
-          <p>The installed application runs entirely on your own computer. Its pages are served to your browser from the same machine (address 127.0.0.1), load nothing from the internet and send nothing anywhere. After setup it needs no network connection.</p>
-        </div>
-        <div>
-          <h3>What setup does download</h3>
-          <p>Installing needs the internet once. The installer builds a private Python environment from third-party packages and fetches the tracker's model weights, each from its own publisher, and checks the weights against fixed checksums. Fiji with TrackMate is installed separately by you.</p>
-        </div>
-        <div>
-          <h3>This website</h3>
-          <p>The demo above uses only public footage. Your choices in it stay in the browser tab. This site loads no third-party scripts, fonts, analytics or trackers, and the access form only drafts an email in your own mail program.</p>
-        </div>
-      </div>
-    </div>
+      <p>The first cut left another jump one frame earlier. No detections were removed.</p>
+      <a class="btn btn-accent" href="example.html">Open printable example <span aria-hidden="true">→</span></a>
+    </figure>
   </div>
 </section>
 
-<!-- ================= VERIFICATION ================= -->
 <section class="section dark" id="verification">
   <div class="wrap">
-    <div class="section-head no-split">
-      <p class="kicker">What has been tested</p>
-      <h2><span class="hl-line">Software behaviour: <span class="hl-ok">verified.</span></span> <span class="hl-line">Scientific accuracy: <span class="hl-no">not yet measured.</span></span></h2>
-      <p class="section-lede">We keep these two apart on purpose. The checks below show that the software does what it says with your decisions. They do not show how many tracking errors the review order finds.</p>
+    <div class="section-head">
+      <p class="kicker">Evidence and limits</p>
+      <h2>What the checks tell you.</h2>
+      <p class="section-lede">On the Windows test sample, TrackMate read back all 1,500 detections and exactly the 1,473 links expected after two edits. The source files stayed unchanged.</p>
     </div>
-
+    <p class="evidence-note">File checks establish which edits were saved. You judge cell identity. The review order gives a starting point, and its advantage in errors found or time saved has yet to be measured.</p>
+    <details class="fold">
+      <summary>Test results by version and what remains unverified</summary>
     <div class="verif">
       <div class="verif-col ok">
-        <h3><span class="vmark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Software behaviour verified</h3>
+        <h3><span class="vmark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Software checks</h3>
         <p class="verif-meta">Version 0.1.0-rc3, checked 10 December 2026 on Windows 11 (x64) with Chrome and Fiji with TrackMate 8.1.6, on the built-in synthetic sample (60 frames, 1,500 detections).</p>
         <dl class="vlist">
           <div><dt>Clean install</dt><dd>The release package was unpacked into a new empty folder and installed. The installer's self-test ended with <span class="mono">self-test PASS</span>.</dd></div>
@@ -402,8 +399,7 @@
         </dl>
       </div>
       <div class="verif-col no">
-        <h3><span class="vmark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Not yet measured or verified</h3>
-        <p class="verif-meta">Stated plainly, so you can judge what an evaluation in your lab would add.</p>
+        <h3><span class="vmark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Open questions</h3>
         <dl class="vlist">
           <div><dt>Error-detection yield</dt><dd>There is no measurement of how many tracking errors the review order finds, or of time saved, against any reference.</dd></div>
           <div><dt>The example on this page</dt><dd>The identity switch in the demo was confirmed by eye and by centroid measurements. It was not compared with a ground‑truth annotation, and one example says nothing about the tracker's error rate.</dd></div>
@@ -413,92 +409,68 @@
         </dl>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= VISION ================= -->
-<section class="section paper2" id="vision">
-  <div class="wrap">
-    <div class="section-head no-split vision">
-      <p class="kicker">Our direction</p>
-      <h2>Built to get better.<br> Designed around your research.</h2>
-      <p class="section-lede">Cell Link Review was developed with a long-term vision: to make cell-tracking analysis increasingly accurate, efficient and adaptable to the unique needs of each laboratory.</p>
-      <p class="section-lede">Rather than offering a static software solution, Cell Link Review is designed for continuous development. Through researcher feedback, analysis of approved datasets and ongoing improvements to error prediction, the goal is to progressively reduce the time researchers spend reviewing tracking results while increasing their confidence in the data.</p>
-      <p class="section-lede">Participating laboratories have the opportunity to shape the software's development and benefit from regular updates, new capabilities and improvements tailored to their specific cell types, imaging conditions and research workflows.</p>
-      <p class="vision-tagline"><strong>Less time correcting data. More time advancing science.</strong></p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= IMPROVEMENT + LIMITS ================= -->
-<section class="section light" id="limits">
-  <div class="wrap two-col">
-    <div class="col">
-      <p class="kicker">Scope and limitations</p>
-      <h2>What it is, and what it is not.</h2>
-      <p>Cell Link Review 0.1.0-rc3 is a functional research prototype, offered for evaluation. It is not a validated or commercial product and is not intended for clinical or diagnostic use.</p>
+    </details>
+    <details class="fold" id="limits">
+      <summary>System requirements and supported files</summary>
       <ul class="limits">
-        <li><b>No accuracy or time-saving claim.</b> We have not measured whether the review order finds more errors, or saves more time, than other ways of proofreading.</li>
-        <li><b>The order is not a probability.</b> It says where to look first; a low score does not mean a link is wrong.</li>
-        <li><b>Inputs.</b> 2-D time-lapse movies with a segmentation mask for every frame. The tool does not segment, and it does not handle 3-D or several channels at once.</li>
-        <li><b>Platform and speed.</b> The installed application is tested on Windows 11 x64 with Chrome only. Tracking runs on the CPU: with about 20 cells per frame a movie of a few hundred frames takes minutes; fields with hundreds of cells per frame are slow.</li>
-        <li><b>TrackMate projects.</b> Importing an existing project and writing a corrected copy are experimental: link edits only, every spot needs an outline, and the route is tied to TrackMate 8.1.6.</li>
-        <li><b>Installation.</b> Needs internet access once and about 11 GB of free disk space, no administrator rights. Fiji with TrackMate is needed for the last step.</li>
+        <li><b>Use.</b> Research evaluation only. Unsuitable for clinical or diagnostic use.</li>
+        <li><b>Setup.</b> Tested on Windows 11 x64 with Chrome. Allow about 11 GB of free space and internet access for installation. No administrator rights needed. Install Fiji with TrackMate separately for the final check.</li>
+        <li><b>Input.</b> One 2-D time-lapse TIFF stack and one matching label-mask stack. Use a single channel. The software does not perform segmentation or handle 3-D volumes.</li>
+        <li><b>Speed.</b> Tracking runs on the CPU. Dense fields with hundreds of cells per frame can be slow.</li>
+        <li><b>Experimental project import.</b> TrackMate 8.1.6 only. Each spot needs an outline. Edits are limited to links.</li>
       </ul>
-    </div>
-    <div class="col" id="improvement">
-      <p class="kicker">Continuous improvement</p>
-      <h2>What we hope to learn from lab evaluations.</h2>
-      <p>The review order and the workflow are the parts of the product we expect to change most, and the way to improve them is to see them used on real experiments. We are opening evaluations with research groups for that reason.</p>
-      <ul class="limits">
-        <li><b>Feedback is optional and non-confidential.</b> A note on what helped, what got in the way and which errors mattered is enough. No images, tracks or unpublished results are needed.</li>
-        <li><b>Nothing is collected automatically.</b> The installed software sends nothing anywhere. It does not learn from your data, and your edit logs stay with you unless you choose to share something.</li>
-        <li><b>Changes arrive as versioned releases.</b> Each release is checked before it is offered, and what was checked is written down, as in the record above.</li>
-        <li><b>No results are claimed in advance.</b> Whether the review order earns its place in your workflow is exactly what an evaluation is meant to find out.</li>
-      </ul>
-    </div>
+    </details>
+    <details class="fold" id="privacy">
+      <summary>Privacy, installation and optional feedback</summary>
+      <div class="privacy-grid">
+        <div><h3>Local review</h3><p>The installer downloads Python packages and the tracker’s weights, then checks the weights against fixed checksums. After setup the application runs offline. Your original files are read only.</p></div>
+        <div><h3>You choose what to share</h3><p>Feedback is optional. A short, non-confidential note is enough. The application doesn’t send me your files or decisions, or retrain itself on your data. You keep the local edit log.</p></div>
+        <div><h3>On this page</h3><p>The demo uses public footage. Your choices stay in the tab. There are no analytics or third-party scripts, and you control when to send the email draft.</p></div>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- ================= ACCESS ================= -->
 <section class="section dark access" id="access">
   <div class="wrap access-grid">
     <div class="access-info">
-      <p class="kicker">Evaluation access</p>
-      <h2>Evaluate it on your own tracking data.</h2>
-      <p class="section-lede">Access is by request while the product is a research prototype. The software is not distributed on this site.</p>
+      <p class="kicker">Non-commercial research evaluations</p>
+      <h2>Which error costs your lab the most time?</h2>
+      <p class="section-lede">Tell me what you track and where review slows down. Leave out images, project files and unpublished results.</p>
       <ol class="process">
-        <li><span class="pn">1</span><div><h3>Request</h3><p>Tell us about your imaging and tracking setup with the form, or write directly.</p></div></li>
-        <li><span class="pn">2</span><div><h3>Approval and evaluation terms</h3><p>We reply by email, confirm fit, and send the evaluation terms for non-commercial research use.</p></div></li>
-        <li><span class="pn">3</span><div><h3>Private download</h3><p>You receive a private link to the verified package, with its checksum.</p></div></li>
-        <li><span class="pn">4</span><div><h3>Install</h3><p>A double-click installer for Windows 11 that ends with a self-test. Try the built-in sample first, then your own movie.</p></div></li>
-        <li><span class="pn">5</span><div><h3>Optional feedback</h3><p>Tell us what worked and what did not, if you wish. No confidential data is required at any step.</p></div></li>
+        <li><span class="pn">1</span><div><h3>I’ll reply about fit</h3><p>If the setup looks suitable, I’ll suggest a first test and share the evaluation terms.</p></div></li>
+        <li><span class="pn">2</span><div><h3>Try it privately</h3><p>Approved labs get a private download link, checksum and setup guidance. Start with the built-in sample before opening your own movie.</p></div></li>
+        <li><span class="pn">3</span><div><h3>Follow up directly with me</h3><p>Did a known mistake appear too far down the list? Even a brief note about what you had to search for can guide the next update.</p></div></li>
       </ol>
       <div class="direct">
-        <p>Prefer plain email?</p>
+        <p>Colin Naugle · Developer of Cell Link Review</p>
         <p class="addr"><a href="mailto:cnaugle04@gmail.com" id="plain-addr">cnaugle04@gmail.com</a> <button type="button" class="chip-btn" id="copy-addr" data-copy="cnaugle04@gmail.com">Copy address</button></p>
       </div>
     </div>
 
-    <form class="access-form" id="access-form" novalidate>
-      <h3>Request evaluation access</h3>
-      <p class="form-note">This form sends nothing by itself. It drafts an email in your own mail program, which you can read and edit before sending.</p>
+    <noscript><p>Please use the email address above to request an evaluation. The draft form needs JavaScript.</p></noscript>
+    <form class="access-form" id="access-form" method="post" novalidate hidden>
+      <h3>Request a lab evaluation</h3>
+      <p class="form-note">Draft a message in your email app or copy it into webmail. Only you can send it. An asterisk marks required fields.</p>
       <div class="frow two">
         <label class="field"><span>Name <i aria-hidden="true">*</i></span><input type="text" name="name" autocomplete="name" required></label>
-        <label class="field"><span>Role</span><input type="text" name="role" autocomplete="organization-title" placeholder="e.g. postdoc, PI"></label>
-      </div>
-      <div class="frow two">
         <label class="field"><span>Institution <i aria-hidden="true">*</i></span><input type="text" name="institution" autocomplete="organization" required></label>
-        <label class="field"><span>Email <i aria-hidden="true">*</i></span><input type="email" name="email" autocomplete="email" required></label>
       </div>
-      <label class="field"><span>Imaging modality and organism</span><input type="text" name="imaging" placeholder="e.g. phase contrast, E. coli in a mother machine"></label>
-      <label class="field"><span>Tracking tools you use now</span><input type="text" name="tools" placeholder="e.g. TrackMate, Trackastra, in-house"></label>
-      <label class="field"><span>What you hope to evaluate</span><textarea name="goal" rows="3"></textarea></label>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>I agree that these details are sent by email to Colin Naugle and used only to handle this evaluation request and any evaluation that follows (approval, terms, access and check-ins). They are not shared and are deleted on request. <i aria-hidden="true">*</i></span></label>
+      <label class="field"><span>Email <i aria-hidden="true">*</i></span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field"><span>Your starting point</span>
+        <select name="setup">
+          <option value="">Select if known</option>
+          <option value="tiff">TIFF movie and label masks</option>
+          <option value="project">Existing TrackMate project</option>
+          <option value="other">Movie only or another setup</option>
+        </select>
+      </label>
+      <label class="field"><span>What would you like to check?</span><textarea name="goal" rows="3" placeholder="For example, we use TrackMate and often lose track of cells as they cross."></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>I agree that Colin Naugle may use these details to handle my request and any evaluation that follows. They won’t be shared and can be deleted on request. <i aria-hidden="true">*</i></span></label>
       <p class="form-error" id="form-error" role="alert" hidden></p>
       <div class="form-actions">
-        <button type="submit" class="btn btn-accent btn-lg">Draft the email</button>
-        <button type="button" class="btn btn-ghost btn-lg" id="copy-request">Copy the request text</button>
+        <button type="submit" class="btn btn-accent btn-lg">Open email draft</button>
+        <button type="button" class="btn btn-ghost btn-lg" id="copy-request">Copy message</button>
       </div>
       <div class="form-result" id="form-result" hidden>
         <p id="form-status" role="status"></p>
@@ -544,10 +516,12 @@
         <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="9" cy="21" r="4" fill="currentColor"/><path d="M12.2 18.2 19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="22.5" cy="9.5" r="5" fill="none" stroke="var(--flag)" stroke-width="2.4"/><circle cx="22.5" cy="9.5" r="1.8" fill="currentColor"/></svg>
         <span>Cell Link Review</span>
       </a>
-      <p class="foot-line">Cell Link Review is evaluation software; it is not distributed on this site.</p>
+      <p class="foot-line">Evaluation software is shared privately with approved labs.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
+      <a href="#lab">For your lab</a>
       <a href="#demo">Demo</a>
+      <a href="example.html">Example</a>
       <a href="#verification">Verification</a>
       <a href="#limits">Limits</a>
       <a href="#privacy">Data handling</a>
@@ -561,7 +535,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/demo.js" defer></script>
+<script src="assets/js/site.js?v=lab1" defer></script>
+<script src="assets/js/demo.js?v=lab1" defer></script>
 </body>
 </html>

@@ -7,14 +7,16 @@ computer.
 
 **Website:** <https://cnaugzzz.github.io/celllinkreview/>
 
-The site contains:
+## On the site
 
-- an overview of the product and of how tracking errors can affect lineage measurements;
+- a workflow check for labs and a description of developer support during evaluation
+- a [printable example](https://cnaugzzz.github.io/celllinkreview/example.html) using the public demo measurements
+- an overview of the product and of how tracking errors can affect lineage measurements
 - an interactive demonstration on real, openly licensed footage (BacLCT sequence 07,
-  *Bacillus subtilis*, CC BY 4.0);
-- a recorded walkthrough of version 0.1.0-rc2 on a demonstration computer;
-- what has been tested, the known limitations, and references;
-- a form to request evaluation access.
+  *Bacillus subtilis*, CC BY 4.0)
+- a recorded walkthrough of version 0.1.0-rc2 on a demonstration computer
+- what has been tested, the known limitations, and references
+- a form that prepares an email request locally. The visitor sends it from their own mail app.
 
 Cell Link Review is evaluation software and a research prototype (0.1.0-rc3). **It is not
 distributed in this repository or on the website.** To evaluate it, use the request form on the

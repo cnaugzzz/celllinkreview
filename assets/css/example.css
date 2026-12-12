@@ -1,0 +1,50 @@
+/* One-page companion to the public walkthrough */
+body{background:var(--paper-2);color:var(--fg);font-size:16px;line-height:1.5}
+.example-tools,.sheet{width:min(100% - 36px,900px);margin:auto}
+.example-tools,.sheet header,.sheet footer div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.example-tools{padding:20px 0;font-size:.94rem}
+.example-tools a{color:var(--teal);text-decoration:none;font-weight:500}
+.sheet{background:var(--white);margin-bottom:60px;padding:clamp(20px,5vw,56px);border-radius:12px;box-shadow:0 14px 80px -48px #13231e66}
+.sheet header{border-bottom:1px solid var(--ink);padding-bottom:12px}
+.sheet header strong{font-size:1.1em}
+.sheet header span{font:500 .8em var(--mono);letter-spacing:.05em;color:var(--teal);text-transform:uppercase}
+.sheet h1{font-size:clamp(2.6rem,6vw,4rem);margin:28px 0 16px}
+.sheet .intro{font-size:1.15em;line-height:1.45;text-wrap:pretty}
+.sheet .strip{margin:24px 0 28px}
+.sheet .strip-stage{min-width:630px}
+.sheet .strip figcaption{display:block;color:var(--muted);font-size:.86em;margin-top:8px}
+.sheet .strip-scroller{border-radius:8px}
+.sheet h2{font-size:2em;letter-spacing:0;margin-bottom:10px}
+.sheet table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:9px 5px;border-bottom:1px solid var(--line)}
+.sheet th{font-weight:500}
+.sheet th:first-child{text-align:left;padding-left:0}
+.sheet thead{color:var(--muted);font-size:.86em}
+.sheet tr:last-child td{color:var(--teal);font-weight:600}
+.sheet .note,.sheet footer p{font-size:.86em;color:var(--muted);margin-top:10px}
+.sheet .reading{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:26px 0 18px}
+.sheet footer{border-top:1px solid var(--ink);margin-top:28px;padding-top:14px;font-size:.94em;overflow-wrap:anywhere}
+.sheet footer div{color:var(--teal);font-weight:600}
+@media screen and (max-width:680px){
+  .sheet{width:100%;margin:0;border-radius:0}
+  .sheet .reading{grid-template-columns:minmax(0,1fr);gap:16px}
+  .sheet table{font-size:clamp(.72rem,3.1vw,.94rem)}
+  .sheet th,.sheet td{padding-inline:3px}
+  .sheet td{white-space:nowrap}
+  .example-tools{justify-content:center;gap:12px}
+  .sheet .strip figcaption::before{content:"Scroll for all five frames. "}
+}
+@page{margin:14mm}
+@media print{
+  body{font-size:10.5pt;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .example-tools,.sheet footer div{display:none}
+  .sheet{padding:0;margin:0;width:100%;box-shadow:none}
+  .sheet h1{font-size:34pt;margin:14pt 0 8pt}
+  .sheet .strip{margin:11pt 0 14pt}
+  .sheet .strip-stage{min-width:0}
+  .sheet .strip-scroller{overflow:hidden}
+  .sheet .reading{margin:14pt 0 8pt}
+  .sheet h2{font-size:18pt;margin-bottom:5pt}
+  .sheet th,.sheet td{padding:5pt 3pt}
+  .sheet footer{margin-top:12pt;padding-top:1pt}
+}
